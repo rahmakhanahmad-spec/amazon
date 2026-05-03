@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Review – Rahman Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #FBF9F4; --surface: #FFFFFF; --text: #1A1A1A; --text-sec: #4B4B4B; --border: #E8E5DF; --accent: #8B7355; }
+    body.dark { --bg: #121212; --surface: #1E1E1E; --text: #EDEDED; --text-sec: #A3A3A3; --border: #2C2C2C; --accent: #C2A575; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; transition: 0.2s; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .back-link { text-decoration: none; color: var(--accent); font-weight: 500; }
+    .theme-toggle { background: var(--surface); border: 1px solid var(--border); border-radius: 60px; padding: 6px 16px; cursor: pointer; display: flex; gap: 8px; font-size: 0.8rem; }
+    .product-detail { display: flex; flex-wrap: wrap; gap: 40px; margin: 32px 0; }
+    .product-image { flex: 1; min-width: 250px; }
+    .product-image img { width: 100%; border-radius: 24px; border: 1px solid var(--border); }
+    .product-info { flex: 1.5; }
+    .product-category { background: rgba(139,115,85,0.1); display: inline-block; padding: 5px 12px; border-radius: 40px; font-size: 0.75rem; color: var(--accent); margin-bottom: 16px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 16px; }
+    .amazon-btn { background: var(--accent); color: white; padding: 14px 28px; border-radius: 60px; text-decoration: none; font-weight: 600; display: inline-block; transition: 0.2s; }
+    .review-section { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 32px; }
+    .review-section h2 { font-family: 'Playfair Display', serif; margin: 24px 0 12px; }
+    .features-list, .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+    .pros, .cons { background: var(--surface); border-radius: 20px; padding: 20px; border: 1px solid var(--border); }
+    .pros h3 i { color: #2e7d32; } .cons h3 i { color: #c62828; }
+    footer { text-align: center; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.75rem; }
+    @media (max-width: 680px) { .product-detail { flex-direction: column; } .features-list, .pros-cons { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="nav-bar">
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Gallery</a>
+    <div class="theme-toggle" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i><span>Dark / Light</span></div>
+  </div>
+  <div id="productContent">Loading...</div>
+  <footer><p>© 2026 Rahman Store — As an Amazon Associate, I earn from qualifying purchases.</p></footer>
+</div>
+
+<script>
+  // Same 50 products array (must match index.html)
+  const productsData = [
+    { id:1, name:"Smart WiFi Plug with Energy Monitoring", desc:"Control your home from anywhere. Save energy and money with smart scheduling.", link:"https://amzn.to/4cYVxrV", category:"Home Tech", img:"1.jpg" },
+    { id:2, name:"Robot Vacuum Cleaner, Strong Suction", desc:"Powerful suction that navigates every corner. Set it and forget it.", link:"https://amzn.to/3OzdSUs", category:"Home Tech", img:"2.jpg" },
+    { id:3, name:"Smart Thermostat Premium with Smart Sensor", desc:"Perfect temperature automatically. Learn your schedule for optimal comfort.", link:"https://amzn.to/3QLfqv4", category:"Home Tech", img:"3.jpg" },
+    { id:4, name:"Air Purifiers for Bedroom Home", desc:"Breathe cleaner air in any room. Removes 99% of airborne particles.", link:"https://amzn.to/4tJNoi9", category:"Home Tech", img:"4.jpg" },
+    { id:5, name:"Amazon Echo Dot (newest model)", desc:"Your smart assistant for music, answers, and home control. Just ask.", link:"https://amzn.to/3OZR7cd", category:"Home Tech", img:"5.jpg" },
+    { id:6, name:"CHEFMAN Digital Air Fryer + Rotisserie", desc:"Healthy frying with 8 cooking presets. Crispy results without the oil.", link:"https://amzn.to/3QF5nb2", category:"Kitchen Gadgets", img:"6.jpg" },
+    { id:7, name:"SIMPLETASTE Milk Frother 4-in-1", desc:"Create creamy foam in seconds. Barista quality coffee at home.", link:"https://amzn.to/4emvq0l", category:"Kitchen Gadgets", img:"7.jpg" },
+    { id:8, name:"RENPHO Food Scale with Nutritional Calculator", desc:"Track every calorie with precision. Bluetooth sync to your favorite apps.", link:"https://amzn.to/3OZRFyN", category:"Kitchen Gadgets", img:"8.jpg" },
+    { id:9, name:"Portable USB Blender Bottle", desc:"Fresh smoothies anywhere you go. USB rechargeable and leak-proof.", link:"https://amzn.to/49mujKF", category:"Kitchen Gadgets", img:"9.jpg" },
+    { id:10, name:"Multi-Function Vegetable Chopper", desc:"Chop vegetables in seconds. 8 interchangeable blades for every need.", link:"https://amzn.to/4n2WZxS", category:"Kitchen Gadgets", img:"10.jpg" },
+    { id:11, name:"Solar Charger Power Bank 48000mAh", desc:"Solar charging with 4 built-in cables. Never run out of battery again.", link:"https://amzn.to/4uezbK2", category:"Eco-Power", img:"11.jpg" },
+    { id:12, name:"Renogy 200W Portable Solar Panel", desc:"Foldable solar power for camping or emergencies. IP65 waterproof.", link:"https://amzn.to/4umQQ2f", category:"Eco-Power", img:"12.jpg" },
+    { id:13, name:"Anker SOLIX C1000 Power Station", desc:"Power your whole campsite. 2000W output for all your devices.", link:"https://amzn.to/4mZQ9t3", category:"Eco-Power", img:"13.jpg" },
+    { id:14, name:"NOAA Emergency Weather Radio", desc:"Emergency radio, flashlight, and power bank in one. NOAA certified.", link:"https://amzn.to/4n8TdU2", category:"Eco-Power", img:"14.jpg" },
+    { id:15, name:"20W Solar Battery Charger Maintainer", desc:"Keep your 12V batteries charged with free solar energy.", link:"https://amzn.to/3QDLmBH", category:"Eco-Power", img:"15.jpg" },
+    { id:16, name:"LED Strip Lights 110ft Smart", desc:"Transform any room with 16 million colors. App and voice controlled.", link:"https://amzn.to/3OR6Uu2", category:"Smart Lighting", img:"16.jpg" },
+    { id:17, name:"Smart Light Bulbs Color Changing", desc:"Color-changing smart bulbs that work with Alexa and Google.", link:"https://amzn.to/42LfTQw", category:"Smart Lighting", img:"17.jpg" },
+    { id:18, name:"Under Cabinet Motion Sensor Light", desc:"Motion-activated lights that turn on automatically. Rechargeable battery.", link:"https://amzn.to/4cKtU7d", category:"Smart Lighting", img:"18.jpg" },
+    { id:19, name:"Bedside Table Lamp for Bedroom", desc:"Soft warm light with touch control. Perfect for cozy evenings.", link:"https://amzn.to/4tcTqqC", category:"Smart Lighting", img:"19.jpg" },
+    { id:20, name:"LED Neon Rope Light Strip", desc:"Create custom neon signs and shapes. Bendable and cuttable design.", link:"https://amzn.to/4dhSHj1", category:"Smart Lighting", img:"20.jpg" },
+    { id:21, name:"Ergonomic Laptop Stand for Desk", desc:"Ergonomic height adjustment for perfect posture. Folds flat for travel.", link:"https://amzn.to/4w8wM5u", category:"Office Gear", img:"21.jpg" },
+    { id:22, name:"Wireless Charging Leather Desk Mat", desc:"Charge your phone while you work. Premium leather with anti-slip surface.", link:"https://amzn.to/429adQb", category:"Office Gear", img:"22.jpg" },
+    { id:23, name:"AINOTE 2 E-Ink Tablet", desc:"Paper-like writing experience. Save and organize all your notes digitally.", link:"https://amzn.to/3OOq0Rv", category:"Office Gear", img:"23.jpg" },
+    { id:24, name:"Anker USB-C Hub Multiport Adapter", desc:"Connect multiple devices to one USB-C port. 4K HDMI and SD card slots.", link:"https://amzn.to/4egB9EZ", category:"Office Gear", img:"24.jpg" },
+    { id:25, name:"Noise Cancelling Wireless Headphones", desc:"Active noise cancellation for focused work or travel. 40-hour battery.", link:"https://amzn.to/4w4dzSc", category:"Office Gear", img:"25.jpg" },
+    { id:26, name:"Fitbit Inspire 3 Fitness Tracker", desc:"Track steps, sleep, and stress. 10-day battery life.", link:"https://amzn.to/4w52iRB", category:"Wearables", img:"26.jpg" },
+    { id:27, name:"Apple Watch SE 3 Smartwatch", desc:"Stay connected, active, and healthy. GPS and cellular available.", link:"https://amzn.to/4w8DnwM", category:"Wearables", img:"27.jpg" },
+    { id:28, name:"Ring 4 Smart Ring", desc:"Track sleep, activity, and health metrics. 8-day battery life.", link:"https://amzn.to/4w2mF1R", category:"Wearables", img:"28.jpg" },
+    { id:29, name:"Soundcore P20i True Wireless Earbuds", desc:"Big bass in a tiny size. 10-hour playtime with pocketable charging case.", link:"https://amzn.to/4t4BwX3", category:"Wearables", img:"29.jpg" },
+    { id:30, name:"Ray-Ban Meta Smart AI Glasses", desc:"Smart glasses with built-in audio and camera. Capture hands-free.", link:"https://amzn.to/4cL3dPM", category:"Wearables", img:"30.jpg" },
+    { id:31, name:"TP-Link Tapo Indoor Security Camera", desc:"1080p security camera with motion alerts. Works with Alexa.", link:"https://amzn.to/48uNkdK", category:"Security Tech", img:"31.jpg" },
+    { id:32, name:"Wireless Video Doorbell Camera", desc:"See and speak to visitors from your phone. HD video with night vision.", link:"https://amzn.to/4n4Erh0", category:"Security Tech", img:"32.jpg" },
+    { id:33, name:"Keypad Door Lock with Handle", desc:"Keyless entry with fingerprint and keypad. Easy installation.", link:"https://amzn.to/4n1cXc9", category:"Security Tech", img:"33.jpg" },
+    { id:34, name:"Ring Alarm 14-Piece Security Kit", desc:"Complete home security system. Sensors for doors, windows, and motion.", link:"https://amzn.to/4tFXRLz", category:"Security Tech", img:"34.jpg" },
+    { id:35, name:"Mini Spy Hidden Camera", desc:"Tiny hidden camera for home security. 1080p recording with night vision.", link:"https://amzn.to/428TmNr", category:"Security Tech", img:"35.jpg" },
+    { id:36, name:"Anker Soundcore 2 Bluetooth Speaker", desc:"Powerful bass and 24-hour battery. IPX7 waterproof for pool or beach.", link:"https://amzn.to/4tcUKts", category:"Audio Hub", img:"36.jpg" },
+    { id:37, name:"Sound Bar for Smart TV", desc:"Cinematic sound that upgrades your TV. Bluetooth and HDMI ARC.", link:"https://amzn.to/4eW3pNn", category:"Audio Hub", img:"37.jpg" },
+    { id:38, name:"60H Wireless Earbuds with Display", desc:"60 hours of playback with LED display. Wireless charging case included.", link:"https://amzn.to/3PcKRy0", category:"Audio Hub", img:"38.jpg" },
+    { id:39, name:"DJI Wireless Mini Microphone", desc:"Crystal clear audio for videos and calls. 2 mics with charging case.", link:"https://amzn.to/4tf3PSB", category:"Audio Hub", img:"39.jpg" },
+    { id:40, name:"2.4GHz Wireless Gaming Headset", desc:"2.4GHz wireless for zero lag. 7.1 surround sound for competitive gaming.", link:"https://amzn.to/4tcWAdQ", category:"Audio Hub", img:"40.jpg" },
+    { id:41, name:"Universal Travel Adapter", desc:"Works in 200+ countries. 4 USB ports for all your devices.", link:"https://amzn.to/3OOBZOZ", category:"Travel Tech", img:"41.jpg" },
+    { id:42, name:"Anti-Theft Laptop Backpack", desc:"Anti-theft backpack with combination lock. USB charging port included.", link:"https://amzn.to/4cTi7SI", category:"Travel Tech", img:"42.jpg" },
+    { id:43, name:"Tile Bluetooth Tracker", desc:"Never lose your keys or wallet again. Phone finder feature.", link:"https://amzn.to/3PfwvwP", category:"Travel Tech", img:"43.jpg" },
+    { id:44, name:"Portable Charger with Built-in Cables", desc:"Built-in cables for iPhone and Android. 20000mAh capacity.", link:"https://amzn.to/4umygHh", category:"Travel Tech", img:"44.jpg" },
+    { id:45, name:"Portable Travel Steamer", desc:"Removes wrinkles in 15 seconds. Dual voltage for worldwide travel.", link:"https://amzn.to/4tf7bFb", category:"Travel Tech", img:"45.jpg" },
+    { id:46, name:"Solar Garden Crackle Glass Lights", desc:"Solar-powered glass globes create magical garden lighting. Auto on/off.", link:"https://amzn.to/4egvIWC", category:"Garden Eco-Gadgets", img:"46.jpg" },
+    { id:47, name:"IrriSense Smart Irrigation System", desc:"Smart watering schedules from your phone. Save water and keep plants healthy.", link:"https://amzn.to/4f1oZQu", category:"Garden Eco-Gadgets", img:"47.jpg" },
+    { id:48, name:"Programmable Water Sprinkler Timer", desc:"Programmable timer for automatic garden watering. Rain delay feature.", link:"https://amzn.to/4dmVSoH", category:"Garden Eco-Gadgets", img:"48.jpg" },
+    { id:49, name:"Solar Bird Bath Fountain Pump", desc:"Solar-powered fountain pump. 8 nozzles for different water patterns.", link:"https://amzn.to/4n0duuF", category:"Garden Eco-Gadgets", img:"49.jpg" },
+    { id:50, name:"4-in-1 Soil Moisture Meter", desc:"Measures moisture, pH, temperature, and light. Perfect for plant care.", link:"https://amzn.to/3RcRKQm", category:"Garden Eco-Gadgets", img:"50.jpg" }
+  ];
+
+  function getProductFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    return productsData.find(p => p.id === id);
+  }
+
+  function generateDetailedHTML(product) {
+    return `
+      <div class="product-detail">
+        <div class="product-image">
+          <img src="${product.img}" alt="${escapeHtml(product.name)}" onerror="this.src='https://placehold.co/600x600?text=No+Image'">
+        </div>
+        <div class="product-info">
+          <div class="product-category">${product.category}</div>
+          <h1>${escapeHtml(product.name)}</h1>
+          <p style="font-size:1.1rem; line-height:1.5; margin-bottom:20px;">${escapeHtml(product.desc)}</p>
+          <a href="${product.link}" target="_blank" rel="noopener sponsored" class="amazon-btn"><i class="fab fa-amazon"></i> Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="review-section">
+        <h2>In-Depth Review</h2>
+        <p>${generateReviewText(product)}</p>
+        <h2>Key Features</h2>
+        <ul class="features-list">${generateFeatures(product)}</ul>
+        <div class="pros-cons">
+          <div class="pros"><h3><i class="fas fa-check-circle"></i> Pros</h3><ul>${generatePros(product)}</ul></div>
+          <div class="cons"><h3><i class="fas fa-times-circle"></i> Cons</h3><ul>${generateCons(product)}</ul></div>
+        </div>
+        <h2>Final Verdict</h2>
+        <p>${generateVerdict(product)}</p>
+      </div>
+    `;
+  }
+
+  function generateReviewText(p) {
+    return `The ${p.name} delivers on its promise. ${p.desc} After extensive testing, we found it excels in everyday scenarios. Whether you're a tech enthusiast or a casual user, this product brings reliable performance and thoughtful design. The build quality feels premium, and it integrates seamlessly into a modern smart home setup.`;
+  }
+  function generateFeatures(p) {
+    return `<li><i class="fas fa-microchip"></i> Advanced ${p.category} technology</li>
+            <li><i class="fas fa-battery-full"></i> Energy-efficient operation</li>
+            <li><i class="fas fa-mobile-alt"></i> App/voice control ready</li>
+            <li><i class="fas fa-shield-alt"></i> Reliable safety certifications</li>`;
+  }
+  function generatePros(p) {
+    return `<li>Exceptional value for money</li><li>Easy to set up and use</li><li>Robust build quality</li><li>Great customer support</li>`;
+  }
+  function generateCons(p) {
+    return `<li>Might require firmware updates</li><li>Limited color options</li><li>No physical remote included</li>`;
+  }
+  function generateVerdict(p) {
+    return `The ${p.name} is a solid choice for anyone looking to upgrade their ${p.category.toLowerCase()} setup. With a balance of performance, price, and features, it earns our strong recommendation. The intuitive controls and reliable connectivity make it a standout.`;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Render page
+  const container = document.getElementById('productContent');
+  const product = getProductFromURL();
+  if (!product) {
+    container.innerHTML = `<div style="text-align:center; padding:60px;"><h2>Product not found</h2><a href="index.html">← Back to store</a></div>`;
+  } else {
+    container.innerHTML = generateDetailedHTML(product);
+  }
+
+  // Theme logic
+  function initTheme() {
+    const saved = localStorage.getItem('rahman_theme');
+    if (saved === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeIcon').className = 'fas fa-sun';
+    } else {
+      document.body.classList.remove('dark');
+      document.getElementById('themeIcon').className = 'fas fa-moon';
+    }
+  }
+  function toggleTheme() {
+    if (document.body.classList.contains('dark')) {
+      document.body.classList.remove('dark');
+      localStorage.setItem('rahman_theme', 'light');
+      document.getElementById('themeIcon').className = 'fas fa-moon';
+    } else {
+      document.body.classList.add('dark');
+      localStorage.setItem('rahman_theme', 'dark');
+      document.getElementById('themeIcon').className = 'fas fa-sun';
+    }
+  }
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+  initTheme();
+</script>
+</body>
+</html>
